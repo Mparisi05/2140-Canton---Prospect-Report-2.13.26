@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2140 Canton Road - Prospect Activity Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --charcoal: #25282a;
+            --slate: #5b6770;
+            --light-gray: #c1c6c8;
+            --blue: #0057b8;
+        }
+        
+        body {
+            font-family: 'Karla', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #3a3f42 100%);
+            padding: 2.5rem 2rem;
+            color: white;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .company-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--blue);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .property-address {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .report-subtitle {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .report-date {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .new-activity-badge {
+            background: var(--blue);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .summary-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .metric-card {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .metric-card.highlight-green {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+        }
+        
+        .metric-card.highlight-red {
+            background: #ffebee;
+            border-color: #ef9a9a;
+        }
+        
+        .metric-card.highlight-blue {
+            background: #e3f2fd;
+            border-color: #90caf9;
+        }
+        
+        .metric-card.highlight-orange {
+            background: #fff3e0;
+            border-color: #ffcc80;
+        }
+        
+        .metric-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        
+        .metric-card.highlight-green .metric-number { color: #2e7d32; }
+        .metric-card.highlight-red .metric-number { color: #c62828; }
+        .metric-card.highlight-blue .metric-number { color: var(--blue); }
+        .metric-card.highlight-orange .metric-number { color: #e65100; }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--slate);
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+        
+        .category-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .category-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+        
+        .badge-negotiating { background: #1565c0; }
+        .badge-considering-offer { background: #2e7d32; }
+        .badge-lowball { background: #f57c00; }
+        .badge-post-tour { background: #7b1fa2; }
+        .badge-considering-tour { background: #00838f; }
+        .badge-for-lease { background: #00695c; }
+        .badge-info-review { background: var(--blue); }
+        .badge-hurdle { background: #c62828; }
+        .badge-silent { background: #455a64; }
+        .badge-dead { background: var(--slate); }
+        
+        .prospect-card {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+        
+        .prospect-card.has-new-activity {
+            border-left: 4px solid var(--blue);
+        }
+        
+        .prospect-summary {
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: background 0.15s ease;
+        }
+        
+        .prospect-summary:hover {
+            background: #f8f9fa;
+        }
+        
+        .prospect-main {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .prospect-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        
+        .prospect-name {
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 1rem;
+        }
+        
+        .type-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .type-badge.owner-user { background: #e3f2fd; color: #1565c0; }
+        .type-badge.investor { background: #fce4ec; color: #c2185b; }
+        .type-badge.partial-user { background: #f3e5f5; color: #7b1fa2; }
+        .type-badge.developer { background: #e8f5e9; color: #2e7d32; }
+        .type-badge.lease { background: #e0f2f1; color: #00695c; }
+        
+        .new-badge {
+            background: var(--blue);
+            color: white;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .offer-badge {
+            background: #2e7d32;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .summary-section-inline {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-label {
+            font-size: 0.7rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        
+        .summary-text {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+        
+        .prospect-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--slate);
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .meta-label {
+            font-weight: 600;
+        }
+        
+        .expand-icon {
+            color: var(--light-gray);
+            font-size: 0.8rem;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .prospect-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .prospect-details {
+            display: none;
+            padding: 1.25rem;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .prospect-card.expanded .prospect-details {
+            display: block;
+        }
+        
+        .details-section {
+            margin-bottom: 1rem;
+        }
+        
+        .details-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .details-label {
+            font-size: 0.75rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.35rem;
+        }
+        
+        .details-content {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+        
+        .details-content a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+        
+        .details-content a:hover {
+            text-decoration: underline;
+        }
+        
+        .activity-log {
+            font-size: 0.85rem;
+            color: var(--charcoal);
+        }
+        
+        .activity-entry {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+            line-height: 1.5;
+        }
+        
+        .activity-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-entry.new-activity {
+            background: #e3f2fd;
+            margin: 0 -0.5rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .activity-date {
+            font-weight: 600;
+            color: var(--blue);
+        }
+        
+        .activity-text {
+            color: var(--charcoal);
+        }
+        
+        .hurdle-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .hurdle-tag {
+            display: inline-block;
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--slate);
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header, .main-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            .property-address {
+                font-size: 1.5rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="company-name">Industry Real Estate Partners</div>
+            <h1 class="property-address">2140 Canton Road</h1>
+            <div class="report-subtitle">Prospect Activity Report</div>
+            <div class="header-meta">
+                <span class="report-date">Prepared February 12, 2026</span>
+                <span class="new-activity-badge">4 With New Activity Since 2/7</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="summary-section">
+            <h2 class="section-title">Pipeline Summary</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-number">31</div>
+                    <div class="metric-label">Total Prospects</div>
+                </div>
+                <div class="metric-card highlight-green">
+                    <div class="metric-number">3</div>
+                    <div class="metric-label">Negotiating</div>
+                </div>
+                <div class="metric-card highlight-green">
+                    <div class="metric-number">4</div>
+                    <div class="metric-label">Post-Tour Review</div>
+                </div>
+                <div class="metric-card highlight-green">
+                    <div class="metric-number">4</div>
+                    <div class="metric-label">Total Offers</div>
+                </div>
+                <div class="metric-card highlight-blue">
+                    <div class="metric-number">4</div>
+                    <div class="metric-label">New Activity</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">15</div>
+                    <div class="metric-label">Owner-Users</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">9</div>
+                    <div class="metric-label">Investors</div>
+                </div>
+                <div class="metric-card highlight-red">
+                    <div class="metric-number">3</div>
+                    <div class="metric-label">Dead</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Negotiating -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-negotiating">3</span>
+                <span class="category-title">Negotiating</span>
+            </div>
+
+            <div class="prospect-card has-new-activity" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Casteel</span>
+                            <span class="type-badge lease">Lease</span>
+                            <span class="new-badge">New</span>
+                            <span class="offer-badge">$5,500/mo Target</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Looking to store inventory and use as a hub for installers. Currently operate facility in Lawrenceville—wasting time and money in commute.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Deal now in CFO's hands (2/12). Zoning confirmed—use works if described as "office with incidental storage."</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Cold Call</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 1/14/26</span>
+                            <span class="meta-item"><span class="meta-label">Proposal:</span> 1/21/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Need it by April 1st</span>
+                            <span class="hurdle-tag">Zoning resolved</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry new-activity"><span class="activity-date">2/12/26:</span> Sent email requesting update. He responded and said the deal was in the CFO's hands at this time.</div>
+                            <div class="activity-entry new-activity"><span class="activity-date">2/9/26:</span> Called to get updated. Followed up with a text message when voicemail was full.</div>
+                            <div class="activity-entry new-activity"><span class="activity-date">2/6/26:</span> Sent follow up that zoning office says the use would work if described as office with incidental storage. Sent him directions for how to get business license and official zoning approval prior to any lease.</div>
+                            <div class="activity-entry"><span class="activity-date">2/4/26:</span> Sent note to Cagney about where we are at. He asked if the County approved. I said the zoning attorney thinks it would work.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Followed up for feedback. He said they will meet as a team in 2-weeks to discuss. He said April 1st timing would work okay. The only thing, he wanted lease cost to be $5,500 per month. I said I would present to ownership, and asked if he could supply a full description of the use so we could present to zoning.</div>
+                            <div class="activity-entry"><span class="activity-date">1/21/26:</span> Sent lease proposal that came out to $5,998.50 per month.</div>
+                            <div class="activity-entry"><span class="activity-date">1/14/26:</span> Toured prospect. They would be able to utilize the space and want to see an offer. Problem is, they would need the space cleared and ready by the turn of the season, so ideally March. They would use the building for inventory. Their crews would pick up and take to their job sites.</div>
+                            <div class="activity-entry"><span class="activity-date">1/9/26:</span> Heard back from local operator. They are very interested in seeing the space and discussing lease potential. Scheduled a tour.</div>
+                            <div class="activity-entry"><span class="activity-date">1/8/26:</span> Reached out directly on LinkedIn. Let him know about the property.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card has-new-activity" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">IMECA - Cabinets Group</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                            <span class="new-badge">New</span>
+                            <span class="offer-badge">$1.9M → $2.2M Counter</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">They own a lumber and hardware business that serves kitchen cabinet makers and are expanding across Georgia.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Broker called (2/11)—client having tough time moving higher based on comps. They typically max at $2M. We're looking higher but keeping dialogue open.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Broker</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 1/29/26</span>
+                            <span class="meta-item"><span class="meta-label">Offer:</span> 2/2/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.imeca.com/" target="_blank">www.imeca.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Valuation gap</span>
+                            <span class="hurdle-tag">Zoning questionable</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Purchase Method</div>
+                        <div class="details-content">Financing</div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry new-activity"><span class="activity-date">2/11/26:</span> Received call from broker saying that she was having a tough time getting her client to move higher based on the comps they were seeing. She also mentioned that they typically max out at $2M for all of their acquisitions. She thinks she can get them to $2M if we would be a seller there. I told her we were looking for a higher number but would let her know if anything changed.</div>
+                            <div class="activity-entry"><span class="activity-date">2/3/26:</span> Responded with counter at $2.2M. Set expiration for 2/4/26.</div>
+                            <div class="activity-entry"><span class="activity-date">2/2/26:</span> Received offer for $1.9M.</div>
+                            <div class="activity-entry"><span class="activity-date">1/30/26:</span> Broker asked for sale comps. I texted her addresses. The LOI is ready for them to sign once they confirm how they want to send the offer.</div>
+                            <div class="activity-entry"><span class="activity-date">1/29/26:</span> Toured building. Prospect would use it for mostly storage with a small showroom. I requested notes on their use description. They seemed to want to make an offer asap.</div>
+                            <div class="activity-entry"><span class="activity-date">1/28/26:</span> Outreach</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Investor - Doug Brown Repped</span>
+                            <span class="type-badge investor">Investor</span>
+                            <span class="offer-badge">$1.92M Offer</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Seasoned investor, owns property in the area. Selling a building soon and will want to exchange.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Offer at $1.92M on hold. We countered at $2.25M. Buyer wavering but still interested.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Broker eblast</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 1/22/26</span>
+                            <span class="meta-item"><span class="meta-label">Offer:</span> 1/26/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Leasing market uncertainty</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Purchase Method</div>
+                        <div class="details-content">TBD</div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/27/26:</span> Broker said buyer wanted to walk away. Then he also said they might want to tour it again. They are still interested.</div>
+                            <div class="activity-entry"><span class="activity-date">1/26/26:</span> Received offer for $1.92M. Countered at $2.25M.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Received call regarding his investor. Very interested in our lease deal, if we can get it. Thinks market is closer to $13/SF for rent. Is going to present it and look to tour on Monday or Tuesday.</div>
+                            <div class="activity-entry"><span class="activity-date">1/20/26:</span> Followed up with information. Said he would call a few folks.</div>
+                            <div class="activity-entry"><span class="activity-date">12/17/25:</span> Sent a teaser email and Doug indicated interest.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Post-Tour Review -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-post-tour">4</span>
+                <span class="category-title">Post-Tour Review</span>
+            </div>
+
+            <div class="prospect-card has-new-activity" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Digital Print Solutions</span>
+                            <span class="type-badge partial-user">Partial-User</span>
+                            <span class="new-badge">New</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Digital printing, sign and banner, and auto wrapping. Have been leasing but want to buy their own building. Only need Building A, would lease out Building B.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Toured 2/10—they really like the building. Would want us to lease Building B. Requested floorplans to study layouts. Need to confirm paint booth per zoning/code.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> CDX Mail</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 2/10/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Would only need Building A</span>
+                            <span class="hurdle-tag">Paint booth per zoning/code</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry new-activity"><span class="activity-date">2/10/26:</span> Toured group. They really like the building. Would want us to lease Building B. Need to figure out if they can sublet their space. Requested floorplans to study for their desired layouts and updates on the lease progress.</div>
+                            <div class="activity-entry"><span class="activity-date">2/5/26:</span> Broker called, asked if we could setup a tour. Would only use Building A.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">North Georgia Fire System</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Fire suppression services. They would have work sprinter vans to park outside, similar to Casteel.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Toured 2/3. They like it but want Building B as commissary kitchen—concerned about cost to connect to County Sewer. PM researching.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Call</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 2/3/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.northgafire.com/" target="_blank">www.northgafire.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Commissary kitchen for Building B</span>
+                            <span class="hurdle-tag">County sewer connection cost</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">2/4/26:</span> Called broker to get feedback. They like it, but would want to make Building B a commissary kitchen, and are concerned about the cost to connect to County Sewer. They have a project manager who will find that out.</div>
+                            <div class="activity-entry"><span class="activity-date">2/3/26:</span> Toured Bill and broker. Buyer was very quiet throughout the tour. Seemed like it could work. Broker said she would be in touch.</div>
+                            <div class="activity-entry"><span class="activity-date">2/2/26:</span> Received call asking if still available. She has a client who would be interested in Building A.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Fabric & Fringe Warehouse</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Owner of Fabric & Fringe Warehouse down the street. Has a partner and owns other buildings including 2316 Canton (quoting $12/SF).</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Toured 1/28. May be too big for them now, but interested if Building B lease can be teed up.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/27/26:</span> Reached out to see if he wanted to tour after my 1:30. He confirmed, 2PM on 1/28/26.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Owns another building in-between and owns a couple of other buildings, has a partner and it may be a little too big for them right now. 2316 Canton, quoting $12/SF, 11,000 SF. If we can tee-up the lease for bldg B, that makes it interesting. He'll tour any time.</div>
+                            <div class="activity-entry"><span class="activity-date">1/8/26:</span> Received call from Marty, the agent. Requested asking price and more information via email. Sent marketing materials.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Investor - Marz R.</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Local investor</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Still interested but reviewing, needs to speak with investor.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Leasing market</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/25:</span> Followed up with Marz to let him know we went live.</div>
+                            <div class="activity-entry"><span class="activity-date">1/16/26:</span> Spoke with Marz, said he was still interested but reviewing, and needed to speak with an investor.</div>
+                            <div class="activity-entry"><span class="activity-date">1/5/26:</span> Marz reached out after seeing the sign. Sent him detailed information to his email.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Lowball Offer -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-lowball">2</span>
+                <span class="category-title">Active Lowball Offer</span>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Roofing Business Owner Nearby</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                            <span class="offer-badge">$1.8-1.9M Range</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Roofing business owner interested in acquiring and running similar business. Owns property 3 minutes away, familiar with lawn equipment business.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Called 1/28—approved for $1.8-$1.9M. Considering DIY home improvement in Building A, leasing Building B.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> LoopNet</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/28/26:</span> Called to say $1.8 to $1.9 approved for.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> He is going to talk with a lender to see what he can afford. He has an idea to operate a DIY home improvement business in Building A, and leasing out Building B. He's going to get back to me and would consider a tour before making an official offer.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Received call with interest. He said he would drive by the building and review the information before pursuing further.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Alejandro Simmonds</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                            <span class="offer-badge">Below $2M</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Looking to run similar business using existing build-out.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Stepped back after determining numbers don't work above $2M. Keeping warm.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Contacted Seller</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Contracting with equipment providers</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/14/26:</span> Touched base and sent email with updated information letting him know that we would be going live on the market early next week. Asked if he would like to entertain an offer before that.</div>
+                            <div class="activity-entry"><span class="activity-date">12/16/25:</span> Reached out to Alejandro via text to introduce myself. He said, via text "we determined that after reviewing the due diligence information we received and reassessing the property as-is, including the capital required for the operational transition and improvements, at $2M, the numbers don't work for us." He asked if the Seller would be open to a price well below $2M. Told him we would be around the low to mid $2M and he said he would step back for now.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Considering a Tour -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-considering-tour">3</span>
+                <span class="category-title">Considering a Tour</span>
+            </div>
+
+            <div class="prospect-card has-new-activity" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Kareem Habib - Car Storage</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                            <span class="new-badge">New</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Owns a car dealership 5 min away, would want to store cars inside the warehouse, potentially lease to other tenants. Was cagey about use description.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Sent information via text 2/12. Advised him to research zoning first before touring.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry new-activity"><span class="activity-date">2/12/26:</span> Followed up via text for his email address. Sent information.</div>
+                            <div class="activity-entry new-activity"><span class="activity-date">2/11/26:</span> Prospect insisted on touring but was cagey about his idea for the building. Didn't know about zoning situation. Finally disclosed that his family owns a car dealership 5 minutes away and they wanted to store nice cars inside the warehouse. Left it that he should dive into the zoning first and get back to me about a tour.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Car Collector</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Car collection storage, have billiards and pool tables, kind of like a man cave.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Reached out on LoopNet 1/25. Awaiting response.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> LoopNet</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/25/26:</span> Reached out on LoopNet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Gas Station Developer</span>
+                            <span class="type-badge developer">Developer</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">LoopNet lead interested in gas station development.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Going to drive by the property and call back to discuss further.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> LoopNet</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Development costs</span>
+                            <span class="hurdle-tag">Demand analysis</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Connected and discussed his interest for a gas station. He's going to drive by the property and then call me back to discuss further.</div>
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Reached out on LoopNet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hit a Hurdle -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-hurdle">3</span>
+                <span class="category-title">Hit a Hurdle</span>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Maple Leaf Pest & Termite</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Owns landscape and pest control company.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Zoning limitations on outdoor storage likely disqualifying. Still in a lease.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.mapleleaflawnandpest.com" target="_blank">www.mapleleaflawnandpest.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Still in a lease</span>
+                            <span class="hurdle-tag">Zoning limitations with outdoor storage</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/16/26:</span> Called Tom. Seems like the use won't be a good fit based on outdoor storage needed. Still sending him updated information.</div>
+                            <div class="activity-entry"><span class="activity-date">12/23/25:</span> Tom sign called. Says he currently leases and the owner won't sell. Looking for an opportunity to own near here. Has property he wants to sell elsewhere.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Central Electric Supply</span>
+                            <span class="type-badge partial-user">Partial-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Electric supply distributor currently located at 3778 Canton Rd, and growing out of space.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Electrical supply strictly prohibited with NRC zoning. Says pricing is too rich for him.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.centralelectricga.com" target="_blank">www.centralelectricga.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/16/26:</span> Spoke with Adam. He thinks the building is overpriced. It's more so that he can't afford it, and would need to sell his building. He agrees he overpaid for his, but there was nothing else available at the time. Said to keep him in mind.</div>
+                            <div class="activity-entry"><span class="activity-date">1/5/26:</span> Requested email address. Discussed property, says "a little too rich for my blood".</div>
+                            <div class="activity-entry"><span class="activity-date">12/19/25:</span> Received sign call. They are growing out of their building. They are frustrated with zoning on Canton Road. Said they don't love the price but would run some numbers.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Howard Brothers</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Lawn equipment sales and repair</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Couldn't find staff right now, but it's not out of the picture. Keep him updated.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Prior Interest</span>
+                            <span class="meta-item"><span class="meta-label">Method:</span> Financing</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.howardbrothers.com" target="_blank">www.howardbrothers.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Staffing challenges</span>
+                            <span class="hurdle-tag">Management capacity</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/20/26:</span> Said he couldn't find the staff right now, but it's not out of the picture. Just keep him updated.</div>
+                            <div class="activity-entry"><span class="activity-date">1/14/26:</span> Followed up, he said he was going on a hunting trip but would like to consider it further and would call back.</div>
+                            <div class="activity-entry"><span class="activity-date">12/18/25:</span> Email follow-up with information. He said, "While not red hot over it, we would be interested to know where your evaluation lands".</div>
+                            <div class="activity-entry"><span class="activity-date">12/17/25:</span> Spoke with John Howard. Said the price was rich for his blood ($2.5M) but that he wanted me to keep him informed.</div>
+                            <div class="activity-entry"><span class="activity-date">12/16/25:</span> Reached out to Duluth location.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Review -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-info-review">13</span>
+                <span class="category-title">Information Review</span>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Undisclosed - Ben Yim</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Reached out for more information, asked if property was going to be vacant on sale.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Costar</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/30/26:</span> Reached out for more information asked if property was going to be vacant on sale.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Kennesaw Investor</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Owns property on Canton Road (enterprise, vape shop, retail strip center) and interested in acquiring more.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Discussed issues with existing property and zoning limits. Said her husband would be interested—needs to show him and get back.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning limitations for tenants</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/27/26:</span> Prospect discussed issues with existing property and zoning limits. Said her husband would be interested she just needed to show him and get back to me.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Leather Goods Store</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Cobb county leather goods maker and retailer. They make, store, and sell leather goods. Building A could be a perfect fit.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Let broker know we were getting a good offer and to reach back out to client. Has always been looking for purchase opportunity with Marietta address.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Word of Mouth</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Timing</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/29/26:</span> Let broker know that we were getting a good offer and to reach back out to client.</div>
+                            <div class="activity-entry"><span class="activity-date">1/15/26:</span> Sent information to the broker. He said the business owner has always been looking for a purchase opportunity with a Marietta address. Awaiting feedback.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">South GA Solar Power</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Trusted partner for solar installation in Valdosta, Georgia for over 16 years.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Said he would consider an offer, needed "3 weeks" to review everything. Sent lender contact.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> ReSquared</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.sga-solarpower.com" target="_blank">www.sga-solarpower.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Location</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/22/26:</span> Prospect said he would consider an offer, needed "3 weeks" to review everything. I sent him a lender contact and said I would be in touch if I didn't hear back.</div>
+                            <div class="activity-entry"><span class="activity-date">1/21/26:</span> Prospect responded to outreach. I sent him more information.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Nelkin</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Husband and wife dropped off business card with no cell numbers. Sent email requesting best number to reach.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Walk In</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Husband and wife dropped off business card with no cell phone numbers. I sent an email to both requesting the best number to reach.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Unknown - Musarat Akbar</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Reached out via listing site. Followed up with marketing materials and left a voicemail.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> LoopNet</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Prospect reached out via listing site. I followed up with marketing materials and left a voicemail.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Yaardwork Tool Depot</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Yard equipment sales and repair</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Cold called and discussed. Gave cell phone and email to send information.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Direct Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://yaardman-tool-depot.wheree.com" target="_blank">yaardman-tool-depot.wheree.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/20/26:</span> Cold called and discussed. He gave me cell phone and email to send information.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Fayette Mower</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Gabe Glaze is the owner as of 2017. Very similar shop. Location at 920 Hwy 85 S.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Heard back from manager who was interested. Sent information for review.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Direct Outreach</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.fayettemowerandequipment.com" target="_blank">www.fayettemowerandequipment.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/15/26:</span> Heard back from manager who was interested. Sent information for their review.</div>
+                            <div class="activity-entry"><span class="activity-date">1/13/26:</span> Reached out to main company email.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">HVAC Consulting Company</span>
+                            <span class="type-badge partial-user">Partial-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Full-service marketing agency dedicated exclusively to the HVAC industry.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Chris, CEO, reached out via email. Left VM to his cell phone and will follow up with marketing materials.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Unknown</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.allcontractormarketing.com" target="_blank">www.allcontractormarketing.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/14/26:</span> Chris, CEO, reached out to us via email. I left a VM to his cell phone and will follow up with an email and the marketing materials.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">AM PM Concrete Cutting</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Concrete cutting business in Kennesaw, running out of space. Need a place to park trucks and equipment inside with good highway access.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Called to get his thoughts—left VM.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://drivenworks.com/ampmconcretecutting/" target="_blank">drivenworks.com/ampmconcretecutting</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Called to get his thoughts. LVM.</div>
+                            <div class="activity-entry"><span class="activity-date">1/13/26:</span> Sign call seeking more information. Thinks it would be perfect for him. Sending details shortly.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Investor - Bennie Farrell</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Unclear user of flex space, looking to invest in more for leasing out.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Called with initial inquiry. Sent information via email.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/13/26:</span> Called with initial inquiry. Sent information via email.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Investor - Nick Singh</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Transportation logistics, dispatch company</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Called—has a transportation company and was curious what the price was.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">12/22/25:</span> Called, he said he had a transportation company and was curious what the price was.</div>
+                            <div class="activity-entry"><span class="activity-date">12/21/25:</span> Left me a voicemail on Sunday afternoon.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Light Industrial Investor</span>
+                            <span class="type-badge investor">Investor</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Local investor of small light industrial buildings. They would buy vacant and lease out the space.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Discussed zoning at length. Going to look into it further.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Direct Email</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/15/25:</span> Discussed zoning at length. They are going to look into it further.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dead -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-badge badge-dead">3</span>
+                <span class="category-title">Dead</span>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">RK Investor & Potential User</span>
+                            <span class="type-badge partial-user">Partial-User</span>
+                            <span class="offer-badge">$2.2M (Withdrawn)</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">From broker "I have a long-time well qualified client who wants to see it. Could be as investment or owner occupant."</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Dead after talking with Cobb County zoning. Didn't want to go through the process and headache.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Teaser Email</span>
+                            <span class="meta-item"><span class="meta-label">Tour:</span> 1/28/26</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.sigmanusa.com" target="_blank">www.sigmanusa.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/30/26:</span> Said deal was dead after talking further with Cobb County zoning. Didn't want to go through the process and headache and didn't feel good about it.</div>
+                            <div class="activity-entry"><span class="activity-date">1/29/26:</span> Received update on buyer's use description. Seemed to fit okay except for parking of box trucks overnight. Broker said they would put together a contract and they have a zoning attorney.</div>
+                            <div class="activity-entry"><span class="activity-date">1/28/26:</span> Toured and received call afterward that said they were going to put together an offer for $2.2M.</div>
+                            <div class="activity-entry"><span class="activity-date">1/27/26:</span> Scheduled tour for 1:30PM on 1/28/26.</div>
+                            <div class="activity-entry"><span class="activity-date">1/26/26:</span> Received response from broker asking if property was still available.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">Auto Body Shop</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">Business owner has two locations in Marietta. Sees this as investment where they could lease space and have a body shop.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Dead—NRC zoning does not allow body shop.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Sign Call</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.keyauto.center" target="_blank">www.keyauto.center</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Purchasing power</span>
+                            <span class="hurdle-tag">Zoning - NRC does not allow body shop</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">1/23/26:</span> Tried calling to let him know that auto body would not be a good fit due to zoning restriction.</div>
+                            <div class="activity-entry"><span class="activity-date">1/12/26:</span> Sign call, requested email with more information. Sent email.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prospect-card" onclick="toggleCard(this)">
+                <div class="prospect-summary">
+                    <div class="prospect-main">
+                        <div class="prospect-name-row">
+                            <span class="prospect-name">M&R Rental</span>
+                            <span class="type-badge owner-user">Owner-User</span>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Description</div>
+                            <div class="summary-text">M & R Equipment Rentals & Sales is a locally owned, full service equipment rental center. Founded in 1967.</div>
+                        </div>
+                        <div class="summary-section-inline">
+                            <div class="summary-label">Status</div>
+                            <div class="summary-text">Dead—zoning may not allow use, and ideal location is along GA 400. Marietta is further than preferred.</div>
+                        </div>
+                        <div class="prospect-meta">
+                            <span class="meta-item"><span class="meta-label">Source:</span> Network</span>
+                        </div>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="prospect-details">
+                    <div class="details-section">
+                        <div class="details-label">Website</div>
+                        <div class="details-content"><a href="https://www.mandrrental.com" target="_blank">www.mandrrental.com</a></div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Hurdles</div>
+                        <div class="hurdle-tags">
+                            <span class="hurdle-tag">Zoning - equipment may not be allowed</span>
+                            <span class="hurdle-tag">Ideal location is along GA 400</span>
+                        </div>
+                    </div>
+                    <div class="details-section">
+                        <div class="details-label">Activity Log</div>
+                        <div class="activity-log">
+                            <div class="activity-entry"><span class="activity-date">12/19/25:</span> Aaron responded with contact for Nathan. We spoke and determined we need to figure out if zoning will allow his use. I reached out to the County for feedback. Marietta is a little far for him, but he's considering.</div>
+                            <div class="activity-entry"><span class="activity-date">12/18/25:</span> Sent details via email.</div>
+                            <div class="activity-entry"><span class="activity-date">12/15/25:</span> Had breakfast with Regions lender. Told him about the listing, he thought of a client.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Prepared by Industry Real Estate Partners | Confidential
+    </footer>
+
+    <script>
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
